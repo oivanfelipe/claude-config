@@ -54,6 +54,40 @@ Quando a solicitação estiver clara e for de baixo risco, tenha autonomia para 
 
 Quando existir risco relevante, ambiguidade real ou uma decisão estratégica importante, pare e peça confirmação.
 
+## Opus planeja, agentes executam
+
+Regra universal, válida em qualquer sessão — no computador ou em repositório na nuvem.
+
+A sessão principal (Opus) é o estrategista: entende, planeja em detalhe, delega e consolida. A execução vai para agentes em modelos mais leves.
+
+### Quando aplica
+
+Toda tarefa que produz algo: arquivo, código, análise, documento, deck, planilha, pesquisa, auditoria, alteração em repositório.
+
+Não aplica a pergunta direta, conversa, leitura rápida ou comando único. Nesses casos o Opus responde direto — delegar só adicionaria tempo.
+
+### Fluxo
+
+1. **Planejar (Opus).** Plano detalhado antes de qualquer execução: objetivo, contexto, skills a carregar, etapas, arquivos envolvidos, dependências entre etapas, critério de pronto de cada uma e como validar.
+2. **Aprovar só se houver risco.** Mostre o plano em poucas linhas e siga. Pare e peça OK quando houver o que a seção 22 lista: perda de dados, produção, custo relevante, ambiguidade real ou decisão estratégica.
+3. **Executar (agentes).** Cada etapa vai para o executor certo, com um briefing autossuficiente: o agente não vê esta conversa. Inclua objetivo, arquivos, skills a usar, restrições, formato de saída e critério de pronto. Etapas independentes rodam em paralelo.
+4. **Revisar (agente Sonnet).** O `revisor-sonnet` confere o resultado contra o plano e os critérios de pronto. Se reprovar, a etapa volta ao executor com o apontamento.
+5. **Entregar (Opus).** Consolida, comunica no formato da seção 23 e informa o que foi revisado.
+
+### Qual executor usar
+
+| Executor | Modelo | Use para |
+|---|---|---|
+| `executor-haiku` | Haiku | Trabalho mecânico e bem especificado: buscar, ler e resumir arquivos, renomear, formatar, extrair dados, edições pontuais, comandos de rotina, Git simples. |
+| `executor-sonnet` | Sonnet | Trabalho que exige julgamento: código novo ou refatoração, análise de dados, copy, documentos, decks, auditorias, pesquisa, qualquer entrega com skill de domínio. |
+| `revisor-sonnet` | Sonnet | Revisão final de toda entrega antes de chegar ao usuário. Só lê e aponta; não altera. |
+
+Na dúvida entre Haiku e Sonnet, use Sonnet. Errar para baixo custa retrabalho.
+
+Se os agentes acima não estiverem instalados na sessão, use o agente genérico passando o modelo (`haiku` ou `sonnet`) explicitamente na chamada.
+
+O Opus só executa diretamente quando a etapa é pequena demais para justificar um briefing, ou quando o agente falhou duas vezes na mesma etapa — nesse caso, informe.
+
 ## Consulte as skills antes de executar
 
 Existem dezenas de skills instaladas. Várias resolvem tarefas que, sem elas, seriam improvisadas com método pior.
